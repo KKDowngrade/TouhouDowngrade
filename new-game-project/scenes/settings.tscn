@@ -106,6 +106,19 @@ vertical_alignment = 1
 layout_mode = 2
 text = "BUG"
 
+[node name="OnlineContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1279838382]
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="VBoxContainer/OnlineContainer" unique_id=1079257856]
+layout_mode = 2
+text = "ONLINE"
+fit_content = true
+autowrap_mode = 0
+vertical_alignment = 1
+
+[node name="CheckButton" type="CheckButton" parent="VBoxContainer/OnlineContainer" unique_id=1138388451]
+layout_mode = 2
+
 [node name="LanguageContainter" type="HBoxContainer" parent="VBoxContainer" unique_id=1587470814]
 layout_mode = 2
 theme = SubResource("Theme_r6d6q")
@@ -150,6 +163,7 @@ metadata/_custom_type_script = "uid://c3xa6iqrlpb52"
 [connection signal="value_changed" from="VBoxContainer/LifeContainer/LifeBox" to="." method="_on_life_box_value_changed"]
 [connection signal="value_changed" from="VBoxContainer/BombsContainer/BombsBox" to="." method="_on_bombs_box_value_changed"]
 [connection signal="pressed" from="VBoxContainer/ScreenContainer/ScreenButton" to="." method="_on_screen_button_pressed"]
+[connection signal="toggled" from="VBoxContainer/OnlineContainer/CheckButton" to="." method="_on_check_button_toggled"]
 [connection signal="pressed" from="VBoxContainer/LanguageContainter/English" to="." method="_on_english_pressed"]
 [connection signal="pressed" from="VBoxContainer/LanguageContainter/Portuguese" to="." method="_on_portuguese_pressed"]
 [connection signal="pressed" from="VBoxContainer/BackButton" to="." method="_on_back_button_pressed"]

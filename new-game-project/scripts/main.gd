@@ -23,12 +23,11 @@ var scratch: int = 0
 
 
 func _ready() -> void:
-
+	
+	GameManger.reset_game()
 	boss_health_panel.hide()
-	life = GameManger.life
-	bombs = GameManger.bombs
-	GameManger.life_settings = life
-	GameManger.bomb_settings = bombs
+	life = GameManger.life_settings
+	bombs = GameManger.bomb_settings
 	GameManger.score = score
 	points_label.text= tr("POINTS_LABEL") % power
 	life_label.text=tr("LIFE_LABEL") % life

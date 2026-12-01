@@ -7,9 +7,11 @@ var bombs: int = 3
 var score: int = 0
 var scratch: int = 0
 var power: int = 0
-var life_settings: int = 0
-var bomb_settings: int = 0
+var life_settings: int = 3
+var bomb_settings: int = 3
 var online_save: bool = true
+var game_config: ConfigFile
+var bomb_used: bool = false
 @export var game_data: GameData = GameData.new()
 
 
@@ -20,6 +22,8 @@ func _ready() -> void:
 	EventBus.life_lost.connect(_life_losted)
 	EventBus.power_uped.connect(_on_power_updated)
 	EventBus.scratched.connect(_on_scratched)
+	
+	load_game_config()
 	
 #	TranslationServer.set_locale("pt")
 
@@ -87,3 +91,35 @@ func _on_power_updated(new_power: int) -> void:
 	
 func _on_scratched(scratchs: int) -> void:
 	scratch += scratchs
+	
+	
+func load_game_config() -> void:
+	var config = ConfigFile.new()
+
+	# Load data from a file.
+	var err = config.load("user://game_config.cfg")
+
+	# If the file didn't load, ignore it.
+	if err != OK:
+		save_game_config()
+	else:
+		game_config = config
+	# Iterate over all sections.
+	online_save = game_config.get_value("settings","online_save")
+	
+func save_game_config() -> void:
+	
+	if game_config == null:
+		print("config_is_null")
+		var config = ConfigFile.new()
+		config.set_value("settings","online_save",online_save)
+		config.save("user://game_config.cfg")
+		game_config = config
+	else:
+		game_config.set_value("settings","online_save",online_save)
+		game_config.save("user://game_config.cfg")
+
+
+func reset_game() -> void:
+	life = life_settings
+	bombs = bomb_settings

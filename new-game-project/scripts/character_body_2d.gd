@@ -73,9 +73,13 @@ func _on_drop_collected(drop_type: Drop.DropType) -> void:
 			EventBus.power_uped.emit(power_amount)
 			check_power_level()
 		Drop.DropType.HEALTH:
-			pass
+			pick_drop_sound.play()
+			lifes += 1
+			EventBus.life_lost.emit(lifes)
 		Drop.DropType.SPELL:
-			pass
+			pick_drop_sound.play()
+			bombs += 1
+			EventBus.bomb_used.emit(bombs)
 		
 		
 func check_power_level() -> void:
@@ -289,10 +293,12 @@ func _play_flash() -> void:
 func use_special() -> void:
 	if bombs <= 0:
 		return
-		
+	GameManger.bomb_used = true
 	get_tree().call_group("enemy", "take_damage", 10)
 	bombs -= 1
 	EventBus.bomb_used.emit(bombs)
+	await  get_tree().create_timer(1).timeout
+	GameManger.bomb_used = false
 	
 	
 func _on_run_continued() -> void:

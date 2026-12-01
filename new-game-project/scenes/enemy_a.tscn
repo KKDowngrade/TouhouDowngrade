@@ -64,6 +64,7 @@ libraries/ = SubResource("AnimationLibrary_mf3yb")
 [node name="Entity" type="Node" parent="." unique_id=844777009 node_paths=PackedStringArray("entity_owner") groups=["enemy"]]
 script = ExtResource("3_pid25")
 entity_owner = NodePath("..")
+health = 5
 speed = 100.0
 drop = ExtResource("4_5puuv")
 drop_types = Array[int]([0, 1])

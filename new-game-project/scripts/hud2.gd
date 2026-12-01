@@ -16,6 +16,8 @@ extends CanvasLayer
 @onready var boss_health_bar: ProgressBar = $ReferenceRect/BossHealthPanel/BossHealthBar
 @onready var power_barr: ProgressBar = $VBoxContainer/HBoxContainer/PowerBarr
 @onready var black_fade: ColorRect = $BlackFade
+@onready var continue_yes: Button = $ReferenceRect/ContinuePanel/HBoxContainer/ContinueYes
+@onready var game_over_button: Button = $ReferenceRect/GameOverPanel/GameOverButton
 
 var life: int = 3
 var score: int = 0
@@ -53,6 +55,8 @@ func _ready() -> void:
 	scratch_label.text=tr("SCRATCH_LABEL") % scratch
 	EventBus.boss_killed.connect(_on_boss_killed)
 	DialogueManager.show_dialogue_balloon(load(firsti_dialogue), "start")
+	await DialogueManager.dialogue_ended
+	EventBus.boss3_status.emit(true)
 	EventBus.power_uped.connect(_on_power_uped)
 	EventBus.scored.connect(_on_scored)
 	EventBus.bomb_used.connect(_bomb_used)
@@ -73,9 +77,10 @@ func _on_player_died() -> void:
 		get_tree().paused = true
 		remainign_cont_label.text=tr("CONTINUES_REMAINING") % continues
 		continue_panel.show()
+		continue_yes.grab_focus()
 	else: 
 		game_over_panel.show()
-		
+		game_over_button.grab_focus()
 		
 func _on_boss_health_changed(health: int, max_health:int) -> void:
 	boss_health_panel.show()

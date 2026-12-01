@@ -73,6 +73,7 @@ autostart = true
 [node name="Entity" type="Node" parent="." unique_id=1613857046 node_paths=PackedStringArray("entity_owner") groups=["enemy"]]
 script = ExtResource("2_6ji78")
 entity_owner = NodePath("..")
+health = 5
 speed = 100.0
 drop = ExtResource("3_5bdkl")
 drop_types = Array[int]([0, 1])

@@ -51,7 +51,7 @@ entity_owner = NodePath("..")
 health = 10
 speed = 100.0
 drop = ExtResource("4_5ytt8")
-drop_types = Array[int]([0, 1])
+drop_types = Array[int]([2, 3])
 enemy_type = 1
 metadata/_custom_type_script = "uid://4we8vic82cr2"
 

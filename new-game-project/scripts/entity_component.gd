@@ -13,6 +13,7 @@ signal entity_damaged
 @export var enemy_type: int = 0
 @export var max_health: int = 1
 @export var scratch: int = 10
+var is_invulnerable: bool = false
 
 
 var tween: Tween = create_tween()
@@ -20,7 +21,10 @@ var tween: Tween = create_tween()
 
 
 func take_damage(amount: int) -> void:
-	print("ai")
+	
+	if is_invulnerable == true:
+		return
+	print(health)
 	health -= amount
 	entity_damaged.emit()
 	feedback_damage()

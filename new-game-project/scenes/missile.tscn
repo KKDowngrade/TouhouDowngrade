@@ -45,7 +45,7 @@ _data = {
 &"missile_animation": SubResource("Animation_bd00w")
 }
 
-[node name="Missile" type="Area2D" unique_id=1299076936]
+[node name="Missile" type="Area2D" unique_id=1299076936 groups=["enemy"]]
 collision_layer = 32
 collision_mask = 66
 script = ExtResource("1_6cx5e")

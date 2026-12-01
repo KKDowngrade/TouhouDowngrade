@@ -42,3 +42,5 @@ RADAR,Let's check if my radar detects anything else strange.,Vamos verificar se 
 SATURNO,It seems there’s a strange signal coming from Saturn...,Parece que tem um sinal estranho vindo de Saturno...
 SIGNAL,"It appears to be a single sign, but a very large one.","Parece ser um único sinal, mas um bem grande."
 CHECK,Let´s check!,Vamos verificar!
+ONLINE,Online Rank, Ranque Online
+INSTRUCTIONS,Instructions:[br]-WASD or Joystick[br]to move[br]- Z or A button[br]to shoot[br]- X or X button[br]to use bomb,Instruções:[br]-WASD ou analógico[br]para mover[br]- Z ou botão AS[br]para atirar[br]- X ou botão X[br]para usar as[br]bombas

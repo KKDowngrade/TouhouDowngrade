@@ -7,4 +7,6 @@ func _ready() -> void:
 	
 	
 func _on_bomb_used(amount: int) -> void:
+	if GameManger.bomb_used == false:
+		return
 	bomb_particles.restart()

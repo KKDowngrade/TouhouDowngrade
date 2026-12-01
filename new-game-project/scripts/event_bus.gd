@@ -13,3 +13,4 @@ signal game_finished
 signal score_submitted(item: RankingItem)
 signal player_search(node: Node)
 signal boss_killed
+signal boss3_status(mode: bool)

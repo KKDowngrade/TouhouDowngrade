@@ -2,19 +2,28 @@
 
 [ext_resource type="Script" uid="uid://ip5wdwm4e2ol" path="res://scripts/mini.gd" id="1_g73r8"]
 [ext_resource type="Texture2D" uid="uid://diw1cxt6rant6" path="res://assets/mini.png" id="2_qjg0g"]
+[ext_resource type="PackedScene" uid="uid://wvs5d46ovyer" path="res://scenes/missile.tscn" id="2_xluct"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_arqo0"]
-radius = 4.0
+radius = 18.439089
 
 [node name="mini" type="Area2D" unique_id=2085164995 groups=["enemy"]]
 script = ExtResource("1_g73r8")
+bullet_scene = ExtResource("2_xluct")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1443564579]
 shape = SubResource("CircleShape2D_arqo0")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=816728234]
+scale = Vector2(5, 5)
 texture = ExtResource("2_qjg0g")
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1585210503]
+rect = Rect2(-19, -17, 37, 36)
+
+[node name="Timer" type="Timer" parent="." unique_id=1997284592]
+one_shot = true
+autostart = true
 
 [connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

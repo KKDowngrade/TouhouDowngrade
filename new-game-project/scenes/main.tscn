@@ -139,6 +139,19 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_o6xl0")
 value = 80.0
 script = ExtResource("5_tbgi4")
 
+[node name="Control" type="Control" parent="HUD/VBoxContainer" unique_id=66626262]
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 2
+
+[node name="InstructionsLabel" type="RichTextLabel" parent="HUD/VBoxContainer" unique_id=1158144350]
+layout_mode = 2
+size_flags_vertical = 8
+bbcode_enabled = true
+text = "INSTRUCTIONS"
+fit_content = true
+autowrap_mode = 0
+vertical_alignment = 1
+
 [node name="ReferenceRect" type="ReferenceRect" parent="HUD" unique_id=1807712623]
 offset_left = 43.0
 offset_top = 22.0
