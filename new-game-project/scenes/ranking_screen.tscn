@@ -94,6 +94,7 @@ offset_bottom = 76.0
 grow_horizontal = 2
 theme = ExtResource("3_mbls0")
 theme_override_font_sizes/normal_font_size = 40
+bbcode_enabled = true
 text = "WIN"
 fit_content = true
 autowrap_mode = 0

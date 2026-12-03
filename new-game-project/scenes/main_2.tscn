@@ -10,6 +10,8 @@
 [ext_resource type="Script" uid="uid://bv5y70iskuvtd" path="res://scripts/enemy_spawner.gd" id="7_ugyvg"]
 [ext_resource type="Script" uid="uid://cpjvnqmaqu045" path="res://scripts/horde_data.gd" id="8_1k1ng"]
 [ext_resource type="Script" uid="uid://c3xa6iqrlpb52" path="res://scripts/show_on_ready.gd" id="8_dhr3r"]
+[ext_resource type="Texture2D" uid="uid://dwjvvcfecyykm" path="res://assets/Bullet.png" id="9_basp2"]
+[ext_resource type="Texture2D" uid="uid://cpfa32x4imyfj" path="res://resource/BombDrop.png" id="10_c40c1"]
 [ext_resource type="Script" uid="uid://d17nc5pj78gqw" path="res://scripts/enemy_data.gd" id="10_k6ibc"]
 [ext_resource type="PackedScene" uid="uid://cgxu3k6l4i7a6" path="res://scenes/enemy_a.tscn" id="10_ugyvg"]
 [ext_resource type="PackedScene" uid="uid://1c5l4xu22eel" path="res://scenes/enemy_ball.tscn" id="11_xb34a"]
@@ -84,6 +86,12 @@ enemies = Array[ExtResource("10_k6ibc")]([SubResource("Resource_kieih")])
 spanw_points = Array[int]([3, 8])
 spawn_per_wave = 2
 metadata/_custom_type_script = "uid://cpjvnqmaqu045"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dhr3r"]
+size = Vector2(593.5, 33)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ghm15"]
+size = Vector2(56, 728)
 
 [node name="main2" type="Node2D" unique_id=726778003]
 
@@ -337,6 +345,38 @@ color = Color(0, 0, 0, 1)
 script = ExtResource("8_dhr3r")
 metadata/_custom_type_script = "uid://c3xa6iqrlpb52"
 
+[node name="ShootButton" type="TouchScreenButton" parent="HUD" unique_id=929693108]
+visible = false
+position = Vector2(-1, 599)
+texture_normal = ExtResource("9_basp2")
+texture_pressed = ExtResource("9_basp2")
+action = "Shot"
+
+[node name="VirtualJoystick" type="VirtualJoystick" parent="HUD" unique_id=1393979309]
+visible = false
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -332.0
+offset_bottom = 2.0
+grow_horizontal = 0
+grow_vertical = 2
+joystick_mode = 2
+clampzone_ratio = 2.0
+action_left = &"Left"
+action_right = &"Right"
+action_up = &"Up"
+action_down = &"Down"
+
+[node name="BombButton" type="TouchScreenButton" parent="HUD" unique_id=1273138352]
+visible = false
+position = Vector2(119, 623)
+scale = Vector2(4, 4)
+texture_normal = ExtResource("10_c40c1")
+texture_pressed = ExtResource("10_c40c1")
+action = "Spell"
+
 [node name="EnemySpawner" type="Node2D" parent="." unique_id=1672995908]
 script = ExtResource("7_ugyvg")
 hordes = Array[ExtResource("8_1k1ng")]([SubResource("Resource_g0wqk"), SubResource("Resource_5uy6h"), SubResource("Resource_wwjik"), SubResource("Resource_dhr3r")])
@@ -386,6 +426,34 @@ script = ExtResource("13_k6ibc")
 boss_scene = ExtResource("14_wwjik")
 
 [node name="BombEffect" parent="." unique_id=1976739912 instance=ExtResource("14_k6ibc")]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1182444405]
+position = Vector2(-4, -1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1020794270]
+position = Vector2(333.5, 6.5)
+shape = SubResource("RectangleShape2D_dhr3r")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=787714665]
+position = Vector2(1, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=971617999]
+position = Vector2(327.75, 712)
+shape = SubResource("RectangleShape2D_dhr3r")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="." unique_id=2031181125]
+position = Vector2(-3, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3" unique_id=837767532]
+position = Vector2(18, 354)
+shape = SubResource("RectangleShape2D_ghm15")
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="." unique_id=1957378301]
+position = Vector2(636, -1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D4" unique_id=2140544484]
+position = Vector2(18, 354)
+shape = SubResource("RectangleShape2D_ghm15")
 
 [connection signal="pressed" from="HUD/ReferenceRect/ContinuePanel/HBoxContainer/ContinueYes" to="HUD" method="_on_continue_yes_pressed"]
 [connection signal="pressed" from="HUD/ReferenceRect/ContinuePanel/HBoxContainer/ContinueNo" to="HUD" method="_on_continue_no_pressed"]

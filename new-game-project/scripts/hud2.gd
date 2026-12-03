@@ -18,6 +18,9 @@ extends CanvasLayer
 @onready var black_fade: ColorRect = $BlackFade
 @onready var continue_yes: Button = $ReferenceRect/ContinuePanel/HBoxContainer/ContinueYes
 @onready var game_over_button: Button = $ReferenceRect/GameOverPanel/GameOverButton
+@onready var virtual_joystick: VirtualJoystick = $VirtualJoystick
+@onready var shoot_button: TouchScreenButton = $ShootButton
+@onready var bomb_button: TouchScreenButton = $BombButton
 
 var life: int = 3
 var score: int = 0
@@ -38,6 +41,10 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _ready() -> void:
+	if GameManger.mobile_mode == true:
+		virtual_joystick.show()
+		shoot_button.show()
+		bomb_button.show()
 	fade_in()
 	life = GameManger.life
 	score = GameManger.score
@@ -49,7 +56,7 @@ func _ready() -> void:
 	continue_panel.hide()
 	boss_health_panel.hide()
 	EventBus.boss_health_changed.connect(_on_boss_health_changed)
-	points_label.text= tr("POINTS_LABEL") % power
+	points_label.text= tr("POINTS_LABEL") % score
 	life_label.text=tr("LIFE_LABEL") % life
 	spells_label.text=tr("BOMB_LABEL") % bombs
 	scratch_label.text=tr("SCRATCH_LABEL") % scratch
@@ -108,23 +115,23 @@ func _on_power_uped(amount: int) -> void:
 
 func _on_scored(points: int) -> void:
 	score = points
-	points_label.text=str("[color=orange_red]Points:[/color] ", score)
+	points_label.text=tr("POINTS_LABEL") % score
 	GameManger.game_data.score = score
 	
 	
 func _bomb_used(bombs_used: int) -> void:
 	bombs = bombs_used
-	spells_label.text=str("[color=green]Bombs:[/color] ", bombs)
+	spells_label.text=tr("BOMB_LABEL") % bombs
 	
 func _life_lost(losted_lifes: int) -> void:
 	life = losted_lifes
-	life_label.text=str("[color=red]Lifes:[/color] ", life)
+	life_label.text=tr("LIFE_LABEL") % life
 	
 	
 	
 func _scratch_updated(scratchs: int) -> void:
 	scratch += scratchs
-	scratch_label.text=str("[color=purple]Scratch:[/color] ", scratch)
+	scratch_label.text=tr("SCRATCH_LABEL") % scratch
 	
 	
 func fade_in() -> void:

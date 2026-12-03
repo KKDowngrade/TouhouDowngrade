@@ -15,6 +15,9 @@ var boss_killed: bool = false
 @onready var continue_yes: Button = $ReferenceRect/ContinuePanel/HBoxContainer/ContinueYes
 @onready var game_over_button: Button = $ReferenceRect/GameOverPanel/GameOverButton
 @onready var pause_button: Button = $ReferenceRect/PausePanel/PauseButton
+@onready var virtual_joystick: VirtualJoystick = $VirtualJoystick
+@onready var shoot_button: TouchScreenButton = $ShootButton
+@onready var bomb_button: TouchScreenButton = $BombButton
 
 
 var life: int = 3
@@ -37,6 +40,10 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _ready() -> void:
+	if GameManger.mobile_mode == true:
+		virtual_joystick.show()
+		shoot_button.show()
+		bomb_button.show()
 	game_over_panel.hide()
 	pause_panel.hide()
 	continue_panel.hide()

@@ -169,6 +169,10 @@ auto_translate_mode = 1
 layout_mode = 2
 text = "SETTINGS"
 
+[node name="MobileButton" type="Button" parent="VBoxContainer" unique_id=284059827]
+layout_mode = 2
+text = "MOBILE"
+
 [node name="QuitButton" type="Button" parent="VBoxContainer" unique_id=1897180921]
 layout_mode = 2
 text = "QUITM"
@@ -203,4 +207,5 @@ metadata/_custom_type_script = "uid://c3xa6iqrlpb52"
 [connection signal="pressed" from="VBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/ControlsButton" to="." method="_on_controls_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/SettingsButton" to="." method="_on_settings_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/MobileButton" to="." method="_on_mobile_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]

@@ -23,7 +23,7 @@ var scratch: int = 0
 
 
 func _ready() -> void:
-	
+	print(TranslationServer.get_locale())
 	GameManger.power = power
 	GameManger.reset_game()
 	boss_health_panel.hide()

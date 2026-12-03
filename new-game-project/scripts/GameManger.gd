@@ -13,6 +13,7 @@ var bomb_settings: int = 3
 var online_save: bool = true
 var game_config: ConfigFile
 var bomb_used: bool = false
+var mobile_mode: bool = false
 @export var game_data: GameData = GameData.new()
 
 
@@ -42,7 +43,7 @@ func save_data() -> void:
 	
 func save_default_data() -> void:
 	var _game_data: GameData = GameData.new()
-	_game_data.ranking[999] = "KIM"
+	_game_data.ranking[999] = "DOW"
 	_game_data.ranking[13] = "MAU"
 	_game_data.ranking[1] = "HUM"
 	_game_data.ranking[77] = "BLUT"

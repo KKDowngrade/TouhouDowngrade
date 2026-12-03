@@ -247,6 +247,7 @@ func handle_shooting(delta: float) -> void:
 	if Input.is_action_pressed("Shot") and shot_cooldown <= 0:
 		shot()
 		shot_cooldown = fire_rate
+		Input.action_press("ui_accept")
 	
 	
 func shot() ->  void:
