@@ -6,13 +6,18 @@ var game_data: GameData
 @export var leaderboard_internal_name: String
 @onready var raking_list: VBoxContainer = $RakingList
 @onready var main_menu_button: Button = $MainMenu
-
+@export var win_label: RichTextLabel
+@export var lose_label: RichTextLabel
 
 func _ready() -> void:
 	main_menu_button.disabled = true
 	game_data = GameManger.get_game_data()
 	populate_ranks()
 	EventBus.score_submitted.connect(_on_rank_submitted)
+	if GameManger.game_win == true:
+		win_label.show()
+	else:
+		lose_label.show()
 	
 	
 func populate_ranks() -> void:
@@ -79,7 +84,7 @@ func _on_rank_submitted(item: RankingItem) -> void:
 		
 		await Talo.players.identify("username", item.player_name)
 
-		var res := await Talo.leaderboards.add_entry("RANK", item.score)
+		var res = await Talo.leaderboards.add_entry("RANK", item.score)
 		main_menu_button.disabled = false
 		game_data.ranking[item.score] = str(item.player_name)
 		GameManger.save_data()
@@ -90,13 +95,18 @@ func _on_rank_submitted(item: RankingItem) -> void:
 	
 
 func _on_main_menu_pressed() -> void:
+	GameManger.game_win = false
+	GameManger.score = 0
+	GameManger.power = 0
+	GameManger.life = GameManger.life_settings
+	GameManger.bombs = GameManger.bomb_settings
 	get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
 	
 	
 func get_online_game_data() -> GameData:
 	var data: GameData = GameData.new()
 	await Talo.players.identify("username", "dev")
-	var talo_records := await Talo.leaderboards.get_top_entries("RANK", 10)
+	var talo_records = await Talo.leaderboards.get_top_entries("RANK", 10)
 	for i in talo_records.top_entries:
 		data.ranking[int(i.score)] = i.player_alias.display_name
 	return data

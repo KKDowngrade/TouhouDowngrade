@@ -90,6 +90,7 @@ func _on_boss_health_changed(health: int, max_health:int) -> void:
 	
 func _on_boss_killed() -> void:
 	if boss_killed == false:
+		GameManger.game_win = true
 		boss_killed = true
 		get_tree().call_group("enemy", "take_damage", 10)
 		DialogueManager.show_dialogue_balloon(load(last_dialogue), "start")

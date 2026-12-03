@@ -9,7 +9,7 @@
 [sub_resource type="ViewportTexture" id="ViewportTexture_awmk5"]
 viewport_path = NodePath("SubViewport")
 
-[node name="RankingScreen" type="Control" unique_id=137528391]
+[node name="RankingScreen" type="Control" unique_id=137528391 node_paths=PackedStringArray("win_label", "lose_label")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -18,6 +18,8 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_7uof5")
 leaderboard_internal_name = "RANK"
+win_label = NodePath("WinLabel")
+lose_label = NodePath("LoseLabel")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=487873992]
 layout_mode = 0
@@ -78,5 +80,44 @@ layout_mode = 1
 [node name="ShowOnReady" type="Node" parent="ScreenShader" unique_id=253347748]
 script = ExtResource("5_4rq1r")
 metadata/_custom_type_script = "uid://c3xa6iqrlpb52"
+
+[node name="WinLabel" type="RichTextLabel" parent="." unique_id=517931289]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -60.0
+offset_top = 36.0
+offset_right = 60.0
+offset_bottom = 76.0
+grow_horizontal = 2
+theme = ExtResource("3_mbls0")
+theme_override_font_sizes/normal_font_size = 40
+text = "WIN"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LoseLabel" type="RichTextLabel" parent="." unique_id=1394674063]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -80.0
+offset_top = 34.0
+offset_right = 80.0
+offset_bottom = 74.0
+grow_horizontal = 2
+theme = ExtResource("3_mbls0")
+theme_override_font_sizes/normal_font_size = 40
+bbcode_enabled = true
+text = "LOSE"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="pressed" from="MainMenu" to="." method="_on_main_menu_pressed"]

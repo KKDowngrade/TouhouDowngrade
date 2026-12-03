@@ -2,6 +2,7 @@ extends Node
 
 const SAVE_PATH: String = "user://save_data.tres"
 
+var game_win: bool = false
 var life: int = 3
 var bombs: int = 3
 var score: int = 0
